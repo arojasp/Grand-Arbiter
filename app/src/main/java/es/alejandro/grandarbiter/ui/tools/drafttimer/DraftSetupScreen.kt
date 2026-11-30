@@ -28,6 +28,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +55,7 @@ fun DraftSetupScreen(
     onStarted: () -> Unit,
     /** The Times screen of this format, with each pack's size (15, 14, 14). */
     onOpenTimes: (DraftFormat, List<Int>) -> Unit,
+    onOpenAlertsSettings: () -> Unit,
     viewModel: DraftSetupViewModel = koinViewModel(),
 ) {
     val colors = MaterialTheme.colorScheme
@@ -62,6 +64,13 @@ fun DraftSetupScreen(
     val times by viewModel.times.collectAsState()
     val beep by viewModel.beep.collectAsState()
     val vibrate by viewModel.vibrate.collectAsState()
+    val offered by viewModel.notificationsOffered.collectAsState()
+    val asked by viewModel.notificationPermissionAsked.collectAsState()
+    val notifications = rememberNotificationAccess(asked, viewModel::setNotificationPermissionAsked)
+    // Already on (e.g. Android 12 and older, or allowed before): nothing to offer.
+    val battery = rememberBatteryUnrestricted()
+    val allSet = notifications.access == NotificationAccess.ON && battery
+    if (offered == false && allSet) LaunchedEffect(Unit) { viewModel.setNotificationsOffered() }
 
     Scaffold(
         containerColor = colors.background,
@@ -83,6 +92,12 @@ fun DraftSetupScreen(
             // Each card under its Label, outside it (as in Settings); 24 dp between groups.
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
+            if (offered == false && !allSet) {
+                NotificationsCard(
+                    onSetUp = { viewModel.setNotificationsOffered(); onOpenAlertsSettings() },
+                    onNotNow = viewModel::setNotificationsOffered,
+                )
+            }
             Section(stringResource(R.string.draft_section_format)) { DraftCard {
                 val rochester = viewModel.format == DraftFormat.ROCHESTER
                 if (rochester) {

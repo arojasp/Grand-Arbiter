@@ -1,4 +1,3 @@
-• Draft timer: the beep now plays with the phone on silent or vibrate.
-• Settings: added configuration for the draft timer's vibration strength and beep volume.
-• Settings screen reordered.
+• Draft timer: keeps running in the background. It alerts at 0:00 with the screen off or another app open, and shows the time left in a notification with Pause and Resume.
+• Settings: added an "Alerts and notifications" screen for the draft timer, with its notification and battery settings.
 • Minor fixes and improvements.

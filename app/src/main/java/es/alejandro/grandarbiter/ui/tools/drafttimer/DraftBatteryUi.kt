@@ -8,13 +8,8 @@ import android.provider.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,7 +18,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -72,22 +66,21 @@ fun openBatterySettings(context: Context) {
 fun BatteryRow(unrestricted: Boolean, titleStyle: TextStyle, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val context = LocalContext.current
-    Row(
+    TextWithTrailing(
         modifier.fillMaxWidth()
             .clickable(role = Role.Button) { openBatterySettings(context) }
             .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.draft_battery_row_title), style = titleStyle, color = colors.onSurface)
-            Text(
-                stringResource(if (unrestricted) R.string.draft_battery_row_unrestricted else R.string.draft_battery_row_optimized),
-                style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
-            )
-        }
-        Text(stringResource(if (unrestricted) R.string.draft_battery_unrestricted else R.string.draft_battery_optimized),
-            style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
-    }
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.draft_battery_row_title), style = titleStyle, color = colors.onSurface)
+                Text(
+                    stringResource(if (unrestricted) R.string.draft_battery_row_unrestricted else R.string.draft_battery_row_optimized),
+                    style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
+                )
+            }
+        },
+        trailing = {
+            OpensElsewhere(stringResource(if (unrestricted) R.string.draft_battery_unrestricted else R.string.draft_battery_optimized))
+        },
+    )
 }

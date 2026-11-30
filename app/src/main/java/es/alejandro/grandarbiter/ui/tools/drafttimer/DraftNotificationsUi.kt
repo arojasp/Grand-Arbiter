@@ -38,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -137,27 +138,71 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 fun NotificationsRow(state: NotificationAccessState, titleStyle: TextStyle, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val leaves = state.access != NotificationAccess.OFF
-    Row(
+    TextWithTrailing(
         modifier.fillMaxWidth()
             .then(if (leaves) Modifier.clickable(role = Role.Button, onClick = state.change) else Modifier)
             .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.draft_notif_row_title), style = titleStyle, color = colors.onSurface)
-            Text(
-                stringResource(if (state.access == NotificationAccess.ON) R.string.draft_notif_row_on else R.string.draft_notif_row_off),
-                style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
-            )
-        }
-        if (leaves) {
-            Text(stringResource(if (state.access == NotificationAccess.ON) R.string.draft_notif_on else R.string.draft_notif_off),
-                style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.draft_notif_row_title), style = titleStyle, color = colors.onSurface)
+                Text(
+                    stringResource(if (state.access == NotificationAccess.ON) R.string.draft_notif_row_on else R.string.draft_notif_row_off),
+                    style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
+                )
+            }
+        },
+        trailing = {
+            if (leaves) {
+                OpensElsewhere(stringResource(if (state.access == NotificationAccess.ON) R.string.draft_notif_on else R.string.draft_notif_off))
+            } else {
+                OutlinedButton(onClick = state.change, border = BorderStroke(1.dp, colors.outline)) {
+                    Text(stringResource(R.string.draft_notif_turn_on), style = MaterialTheme.typography.labelLarge, color = colors.primary)
+                }
+            }
+        },
+    )
+}
+
+/** A row's current value and the ↗ that says a tap leaves the app ("On ↗", "Optimized ↗"). */
+@Composable
+internal fun OpensElsewhere(value: String) {
+    val colors = MaterialTheme.colorScheme
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(value, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
+    }
+}
+
+/**
+ * A settings row's text with its value or button on the right, centered; **below** the text
+ * (start-aligned) when the right part would take more than a third of the row. At large text
+ * sizes "Turn on" or "Optimized ↗" beside the text squeezed it into a narrow column that split
+ * words in two ("Notifica-tions"); stacked, the text keeps the whole width (same idea as `Choice`).
+ */
+@Composable
+internal fun TextWithTrailing(
+    modifier: Modifier = Modifier,
+    text: @Composable () -> Unit,
+    trailing: @Composable () -> Unit,
+) {
+    Layout(contents = listOf(text, trailing), modifier = modifier) { (textPart, trailingPart), constraints ->
+        val width = constraints.maxWidth
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val right = trailingPart.first().measure(loose)
+        if (right.width * 3 <= width) {
+            val gap = 12.dp.roundToPx()
+            val left = textPart.first().measure(loose.copy(maxWidth = (width - right.width - gap).coerceAtLeast(0)))
+            val height = maxOf(left.height, right.height)
+            layout(width, height) {
+                left.placeRelative(0, (height - left.height) / 2)
+                right.placeRelative(width - right.width, (height - right.height) / 2)
+            }
         } else {
-            OutlinedButton(onClick = state.change, border = BorderStroke(1.dp, colors.outline)) {
-                Text(stringResource(R.string.draft_notif_turn_on), style = MaterialTheme.typography.labelLarge, color = colors.primary)
+            val gap = 8.dp.roundToPx()
+            val top = textPart.first().measure(loose)
+            layout(width, top.height + gap + right.height) {
+                top.placeRelative(0, 0)
+                right.placeRelative(0, top.height + gap)
             }
         }
     }

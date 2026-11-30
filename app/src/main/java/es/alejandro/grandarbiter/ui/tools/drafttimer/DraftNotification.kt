@@ -20,20 +20,32 @@ import es.alejandro.grandarbiter.domain.draft.PassDirection
  * where the system allows it (Android 16+): kept at the top, expanded, with a status bar chip.
  */
 object DraftNotification {
-    const val CHANNEL = "draft_timer"
+    const val CHANNEL = "draft_timer_running"
     const val ID = 1001
+
+    /** The first channel, IMPORTANCE_LOW (only on test installs before 1.10.0). A channel's importance can't be raised. */
+    private const val OLD_CHANNEL = "draft_timer"
 
     /** MainActivity: open the running draft. */
     const val EXTRA_OPEN_DRAFT = "es.alejandro.grandarbiter.OPEN_DRAFT"
 
+    /**
+     * IMPORTANCE_DEFAULT, not LOW: Android files LOW as "silent" and, by default, hides silent
+     * notifications on the lock screen. No sound, vibration or light of its own: the step-end
+     * vibration and beep are the app's, at the levels set in Settings. DEFAULT doesn't pop up (HIGH does).
+     */
     fun ensureChannel(context: Context) {
-        val channel = NotificationChannel(CHANNEL, context.getString(R.string.draft_notif_channel), NotificationManager.IMPORTANCE_LOW).apply {
-            // Silent: the step-end vibration and beep are the app's own, at the levels set in Settings.
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.deleteNotificationChannel(OLD_CHANNEL)
+        val channel = NotificationChannel(CHANNEL, context.getString(R.string.draft_notif_channel), NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = context.getString(R.string.draft_notif_channel_desc)
+            setSound(null, null)
+            enableVibration(false)
+            enableLights(false)
             setShowBadge(false)
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
-        context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        manager.createNotificationChannel(channel)
     }
 
     /** Shown for the moment between the service starting and the first tick. */

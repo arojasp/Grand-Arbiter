@@ -31,7 +31,7 @@ class QuickReferenceMigrationTest {
     @After fun close() { db?.close(); context.deleteDatabase(name) }
 
     private fun open(): AppDatabase = Room.databaseBuilder(context, AppDatabase::class.java, name)
-        .addMigrations(AppDatabase.MIGRATION_6_7, AppDatabase.MIGRATION_7_8, AppDatabase.MIGRATION_8_9)
+        .addMigrations(AppDatabase.MIGRATION_6_7, AppDatabase.MIGRATION_7_8, AppDatabase.MIGRATION_8_9, AppDatabase.MIGRATION_9_10)
         .addCallback(AppDatabase.SEED_PRESETS)
         .build().also { db = it }
 
@@ -59,7 +59,7 @@ class QuickReferenceMigrationTest {
     @Test fun freshInstall_hasPresets_andDeletingCascades() = runBlocking {
         val dao = open().quickReferenceDao()
         val layers = dao.observeAll().first().first { it.presetKey == "layers" }
-        assertEquals(2, dao.items(layers.id).size)
+        assertEquals(QuickReferencePresets.ALL.first { it.key == "layers" }.sectionIds, dao.items(layers.id).map { it.sectionId })
 
         dao.delete(layers.id)
         assertTrue(dao.items(layers.id).isEmpty())

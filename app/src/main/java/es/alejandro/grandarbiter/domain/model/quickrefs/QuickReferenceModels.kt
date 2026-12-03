@@ -10,8 +10,8 @@ data class QuickReference(
     val title: String,
     val documentId: DocumentId,
     val isPreset: Boolean,
-    /** "613.1": the first rule, for the "CR · 613.1" subtitle. Null when the reference is empty. */
-    val firstRuleNumber: String?,
+    /** Its rules' numbers ("613.1"; the JAR's section slugs), in no particular order. Empty when it has none. */
+    val ruleNumbers: List<String>,
     val ruleCount: Int,
 )
 

@@ -50,6 +50,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -57,6 +58,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.painterResource
@@ -96,7 +98,7 @@ fun CustomListEditScreen(
     val changed = form != null && form != initial
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    val resources = LocalContext.current.resources
+    val resources = LocalResources.current
 
     LaunchedEffect(viewModel) { viewModel.eventFlow.collect { onClose() } }
     BackHandler(enabled = adding) { adding = false }
@@ -282,7 +284,7 @@ private fun EntryEditRow(entry: CustomListEntry, onStatus: (ListStatus) -> Unit,
 
 @Composable
 private fun PointsDialog(entry: CustomListEntry, onDismiss: () -> Unit, onSet: (Int) -> Unit) {
-    var value by rememberSaveable { mutableStateOf((entry.status as? ListStatus.Points)?.value ?: 1) }
+    var value by rememberSaveable { mutableIntStateOf((entry.status as? ListStatus.Points)?.value ?: 1) }
     val label = stringResource(R.string.custom_points_label)
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -369,11 +371,11 @@ private fun PasteContent(
 ) {
     val colors = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
-    val resources = LocalContext.current.resources
+    val resources = LocalResources.current
     var text by rememberSaveable { mutableStateOf("") }
     /** After an Add with lines left: how many cards that Add put in the list (null = no Add yet). */
     var addedBefore by rememberSaveable { mutableStateOf<Int?>(null) }
-    var notFoundCount by rememberSaveable { mutableStateOf(0) }
+    var notFoundCount by rememberSaveable { mutableIntStateOf(0) }
     var busy by remember { mutableStateOf(false) }
     val detected = remember(text) { CustomListText.parse(text).size }
     val focus = remember { FocusRequester() }
@@ -454,8 +456,8 @@ private fun PasteContent(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StatusSheet(name: String, current: ListStatus?, onDismiss: () -> Unit, onDone: (ListStatus) -> Unit) {
-    var kind by rememberSaveable { mutableStateOf(when (current) { ListStatus.Restricted -> 1; is ListStatus.Points -> 2; else -> 0 }) }
-    var points by rememberSaveable { mutableStateOf((current as? ListStatus.Points)?.value ?: 1) }
+    var kind by rememberSaveable { mutableIntStateOf(when (current) { ListStatus.Restricted -> 1; is ListStatus.Points -> 2; else -> 0 }) }
+    var points by rememberSaveable { mutableIntStateOf((current as? ListStatus.Points)?.value ?: 1) }
     val pointsLabel = stringResource(R.string.custom_points_label)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberBottomSheetState(SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh) {

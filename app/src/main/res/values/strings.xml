@@ -188,7 +188,7 @@
     <string name="settings_auto_online_hint">Searches the app can\'t do offline go to Scryfall as you type.</string>
     <string name="settings_community_formats">Community formats in card details</string>
     <string name="settings_community_formats_hint">Official formats are always shown.</string>
-    <string name="settings_community_formats_count">%1$d of %2$d shown</string>
+    <string name="settings_community_formats_count" tools:ignore="PluralsCandidate">%1$d of %2$d shown</string>
     <string name="settings_draft_timer">Draft timer</string>
     <string name="settings_vibration_strength">Vibration strength</string>
     <string name="settings_beep_volume">Beep volume</string>
@@ -338,7 +338,7 @@
     <string name="deck_undo">Undo</string>
     <string name="deck_other_number">Other number…</string>
     <string name="deck_again">again</string>
-    <string name="deck_add_again">Add %1$d again</string>
+    <string name="deck_add_again" tools:ignore="PluralsCandidate">Add %1$d again</string>
     <string name="deck_other_number_desc">Add another number</string>
     <string name="deck_custom_title">Add cards</string>
     <string name="deck_custom_label">Number of cards</string>

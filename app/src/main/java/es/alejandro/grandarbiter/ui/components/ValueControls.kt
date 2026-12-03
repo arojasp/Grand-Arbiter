@@ -188,8 +188,8 @@ internal fun Choice(
     values: List<Int>,
     selected: Int,
     onSelect: (Int) -> Unit,
-    width: Int? = 56,
     modifier: Modifier = Modifier,
+    width: Int? = 56,
     label: @Composable (Int) -> String = { it.toString() },
 ) {
     val labels = values.map { label(it) }

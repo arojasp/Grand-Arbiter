@@ -1,5 +1,6 @@
 package es.alejandro.grandarbiter.ui.components
 
+import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -51,7 +52,9 @@ fun ExpandableContent(
 /**
  * For lazy lists whose rows come and go (an open section's rows, a filtered list): rows fade and
  * move with the same timing as [ExpandableContent].
+ * An extension on [LazyItemScope], not on [Modifier]: `animateItem` only exists inside a lazy item.
  */
+@SuppressLint("ModifierFactoryExtensionFunction")
 fun LazyItemScope.animateListItem(modifier: Modifier = Modifier): Modifier = modifier.animateItem(
     fadeInSpec = tween(Motion.EXPAND_MS, easing = Motion.Enter),
     placementSpec = tween(Motion.EXPAND_MS, easing = Motion.Standard),

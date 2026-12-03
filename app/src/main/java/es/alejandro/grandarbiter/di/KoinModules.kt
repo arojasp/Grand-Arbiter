@@ -106,7 +106,7 @@ val databaseModule = module {
             AppDatabase::class.java,
             "judge_companion_db"
         )
-            .addMigrations(AppDatabase.MIGRATION_6_7, AppDatabase.MIGRATION_7_8, AppDatabase.MIGRATION_8_9)
+            .addMigrations(AppDatabase.MIGRATION_6_7, AppDatabase.MIGRATION_7_8, AppDatabase.MIGRATION_8_9, AppDatabase.MIGRATION_9_10)
             .addCallback(AppDatabase.SEED_PRESETS)
             // No destructive fallback: this database holds the judge's own data.
             .build()

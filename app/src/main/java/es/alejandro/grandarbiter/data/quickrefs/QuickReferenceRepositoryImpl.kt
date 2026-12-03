@@ -31,7 +31,7 @@ class QuickReferenceRepositoryImpl(
                 title = it.title,
                 documentId = documentOf(it.documentId),
                 isPreset = it.presetKey != null,
-                firstRuleNumber = it.firstSectionId?.substringAfter('/'),
+                ruleNumbers = it.sectionIds?.split(' ')?.map { id -> id.substringAfter('/') }.orEmpty(),
                 ruleCount = it.itemCount,
             )
         }

@@ -356,6 +356,10 @@
     <string name="qr_restore_confirm">Restore</string>
     <string name="qr_cancel">Cancel</string>
     <string name="qr_no_rules">no rules yet</string>
+    <plurals name="qr_sections">
+        <item quantity="one">%1$d section</item>
+        <item quantity="other">%1$d sections</item>
+    </plurals>
     <string name="qr_empty">No quick references. Use + to create one from the CR, IPG, MTR or JAR.</string>
     <string name="qr_edit">Edit</string>
     <string name="qr_your_note">Your note</string>

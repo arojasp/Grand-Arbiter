@@ -13,8 +13,8 @@ data class QuickReferenceRow(
     val title: String,
     val documentId: String,
     val presetKey: String?,
-    /** First rule's section id, for the "CR · 613.1" subtitle. Null when empty. */
-    val firstSectionId: String?,
+    /** Every rule's section id, space-separated, for the list subtitle. Null when empty. */
+    val sectionIds: String?,
     val itemCount: Int,
 )
 
@@ -24,7 +24,7 @@ abstract class QuickReferenceDao {
     @Query(
         """
         SELECT r.id, r.title, r.documentId, r.presetKey,
-               (SELECT i.sectionId FROM quick_reference_item i WHERE i.referenceId = r.id ORDER BY i.position LIMIT 1) AS firstSectionId,
+               (SELECT GROUP_CONCAT(i.sectionId, ' ') FROM quick_reference_item i WHERE i.referenceId = r.id) AS sectionIds,
                (SELECT COUNT(*) FROM quick_reference_item i WHERE i.referenceId = r.id) AS itemCount
         FROM quick_reference r ORDER BY r.position, r.id
         """

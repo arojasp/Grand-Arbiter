@@ -49,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -57,6 +58,7 @@ import es.alejandro.grandarbiter.R
 import es.alejandro.grandarbiter.data.rules.bundle.DocumentId
 import es.alejandro.grandarbiter.domain.model.ThemeMode
 import es.alejandro.grandarbiter.domain.model.quickrefs.QuickReference
+import es.alejandro.grandarbiter.domain.model.quickrefs.RuleSummary
 import es.alejandro.grandarbiter.ui.components.ListDivider
 import es.alejandro.grandarbiter.ui.components.Panel
 import es.alejandro.grandarbiter.ui.components.outlined
@@ -190,8 +192,13 @@ private fun ReferenceRow(ref: QuickReference, onClick: () -> Unit) {
     ) {
         Column(Modifier.weight(1f)) {
             Text(ref.title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
-            val subtitle = ref.firstRuleNumber?.let { "${ref.documentId.shortLabel()} · $it" }
-                ?: "${ref.documentId.shortLabel()} · ${stringResource(R.string.qr_no_rules)}"
+            val contents = when {
+                ref.ruleCount == 0 -> stringResource(R.string.qr_no_rules)
+                // The JAR has no numbering: its sections are named, so the list says how many.
+                ref.documentId == DocumentId.JAR -> pluralStringResource(R.plurals.qr_sections, ref.ruleCount, ref.ruleCount)
+                else -> RuleSummary.of(ref.ruleNumbers)
+            }
+            val subtitle = "${ref.documentId.shortLabel()} · $contents"
             Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
         }
         Icon(painterResource(R.drawable.ic_chevron_right), null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
@@ -239,8 +246,9 @@ private fun ReferenceListPreview() {
     GrandArbiterTheme(highContrast = true, themeMode = ThemeMode.DARK) {
         Box(Modifier.padding(16.dp)) { Panel {
             listOf(
-                QuickReference(1, "Triggers", DocumentId.CR, isPreset = true, firstRuleNumber = "603.2", ruleCount = 3),
-                QuickReference(2, "Hidden information", DocumentId.IPG, isPreset = false, firstRuleNumber = null, ruleCount = 0),
+                QuickReference(1, "Layers", DocumentId.CR, isPreset = true, ruleNumbers = listOf("613.1", "613.2", "613.3", "613.4", "613.6", "613.7", "613.8"), ruleCount = 7),
+                QuickReference(2, "Hidden information", DocumentId.IPG, isPreset = false, ruleNumbers = emptyList(), ruleCount = 0),
+                QuickReference(3, "Missed triggers", DocumentId.JAR, isPreset = false, ruleNumbers = listOf("missed-triggers"), ruleCount = 1),
             ).forEachIndexed { i, ref ->
                 if (i > 0) ListDivider()
                 ReferenceRow(ref) {}

@@ -238,3 +238,9 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Draft setup card: New tag and Set up | The one-time card about the timer running in the background has a «New» tag. Its button, «Set up», opens Settings › Draft timer › Alerts and notifications, where notifications and battery use can both be set; the text mentions both. It no longer shows when both are already set. Asked for by Alejandro after trying the update on his phone. |
 | Draft timer alert rows at large text sizes | In Settings > Draft timer > Alerts and notifications, the Notifications and Battery rows kept their button or value on the right at every text size; with very large text («Turn on», «Optimized») they squeezed the description into a narrow column and split words in two. Now the button or value moves below the text when it would take more than a third of the row. Normal text sizes look the same. |
 | Draft timer notification on the lock screen | The running draft's notification now shows on the lock screen too, with the step and the countdown. Before, Android treated it as a silent notification, and those are hidden on the lock screen unless the user turns them on. It still makes no sound or vibration of its own: the alerts at 0:00 are the timer's. On Android 15 and earlier it also sits above the silent notifications, expanded, with its button in view. |
+
+### Quick references list: what each reference holds (branch `feature/qr-rule-summary`)
+
+| Commit | English |
+|---|---|
+| Quick references list shows every rule | Each reference in the Quick references list now says which rules it holds, not just the first one: in rule order, with three or more consecutive rules as a range ("CR · 613.1–613.4, 613.6–613.8"). The order the judge gave the rules inside the reference doesn't change. JAR references, whose sections have names instead of numbers, say how many sections they hold ("JAR · 2 sections"); before, they showed an internal identifier. |

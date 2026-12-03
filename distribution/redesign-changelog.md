@@ -239,6 +239,12 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Draft timer alert rows at large text sizes | In Settings > Draft timer > Alerts and notifications, the Notifications and Battery rows kept their button or value on the right at every text size; with very large text («Turn on», «Optimized») they squeezed the description into a narrow column and split words in two. Now the button or value moves below the text when it would take more than a third of the row. Normal text sizes look the same. |
 | Draft timer notification on the lock screen | The running draft's notification now shows on the lock screen too, with the step and the countdown. Before, Android treated it as a silent notification, and those are hidden on the lock screen unless the user turns them on. It still makes no sound or vibration of its own: the alerts at 0:00 are the timer's. On Android 15 and earlier it also sits above the silent notifications, expanded, with its button in view. |
 
+### Judge feedback: complete built-in quick references (branch `feature/layers-613-2`)
+
+| Commit | English |
+|---|---|
+| Built-in quick references cover their whole procedure | The three built-in quick references now hold every rule of their procedure. **Layers** adds layer 1's sublayers, copiable values and face-down status (613.2), characteristic-defining abilities first (613.3), effects that keep applying across layers (613.6), timestamps (613.7) and dependency (613.8). **Steps to Cast a Spell** adds when a spell can be cast at all (601.3) and what happens when casting turns out illegal (601.6). **Copiable Values** adds entering as a copy (707.5), choices that aren't copied (707.6), copying double-faced and melded permanents (707.8) and copying a face-down permanent (708.10). Existing installs get the new rules too, unless the judge has changed that reference; notes are kept. Started by Jason Dwyer's feedback: most layer graphics leave face-down status out. |
+
 ### Quick references list: what each reference holds (branch `feature/qr-rule-summary`)
 
 | Commit | English |

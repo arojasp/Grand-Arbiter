@@ -244,3 +244,9 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Commit | English |
 |---|---|
 | Built-in quick references cover their whole procedure | The three built-in quick references now hold every rule of their procedure. **Layers** adds layer 1's sublayers, copiable values and face-down status (613.2), characteristic-defining abilities first (613.3), effects that keep applying across layers (613.6), timestamps (613.7) and dependency (613.8). **Steps to Cast a Spell** adds when a spell can be cast at all (601.3) and what happens when casting turns out illegal (601.6). **Copiable Values** adds entering as a copy (707.5), choices that aren't copied (707.6), copying double-faced and melded permanents (707.8) and copying a face-down permanent (708.10). Existing installs get the new rules too, unless the judge has changed that reference; notes are kept. Started by Jason Dwyer's feedback: most layer graphics leave face-down status out. |
+
+### Quick references list: what each reference holds (branch `feature/qr-rule-summary`)
+
+| Commit | English |
+|---|---|
+| Quick references list shows every rule | Each reference in the Quick references list now says which rules it holds, not just the first one: in rule order, with three or more consecutive rules as a range ("CR · 613.1–613.4, 613.6–613.8"). The order the judge gave the rules inside the reference doesn't change. JAR references, whose sections have names instead of numbers, say how many sections they hold ("JAR · 2 sections"); before, they showed an internal identifier. |

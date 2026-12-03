@@ -59,7 +59,7 @@ class QuickReferenceMigrationTest {
     @Test fun freshInstall_hasPresets_andDeletingCascades() = runBlocking {
         val dao = open().quickReferenceDao()
         val layers = dao.observeAll().first().first { it.presetKey == "layers" }
-        assertEquals(listOf("cr/613.1", "cr/613.2", "cr/613.4"), dao.items(layers.id).map { it.sectionId })
+        assertEquals(QuickReferencePresets.ALL.first { it.key == "layers" }.sectionIds, dao.items(layers.id).map { it.sectionId })
 
         dao.delete(layers.id)
         assertTrue(dao.items(layers.id).isEmpty())

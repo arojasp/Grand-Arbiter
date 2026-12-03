@@ -14,14 +14,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The 9 -> 10 migration on a real device DB: the v9 database is written with v9's SQL and a
- * Layers reference as v9 installed it (613.1, 613.4), or as a judge rearranged it.
+ * The 9 -> 10 migration on a real device DB: the v9 database is written with v9's SQL and the
+ * built-in references as v9 installed them, or as a judge changed them.
  */
 @RunWith(AndroidJUnit4::class)
-class LayersMigrationTest {
+class PresetsMigrationTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val name = "layers-migration-test.db"
+    private val name = "presets-migration-test.db"
     private var db: AppDatabase? = null
 
     @Before fun clean() { context.deleteDatabase(name) }
@@ -32,8 +32,8 @@ class LayersMigrationTest {
         .addCallback(AppDatabase.SEED_PRESETS)
         .build().also { db = it }
 
-    /** A v9 database whose Layers reference holds [items] (section id to note), in that order. */
-    private fun writeV9(items: List<Pair<String, String?>>) {
+    /** A v9 database with one reference per preset key, holding its rules (section id to note) in that order. */
+    private fun writeV9(references: Map<String, List<Pair<String, String?>>>) {
         SQLiteDatabase.openOrCreateDatabase(context.getDatabasePath(name).apply { parentFile?.mkdirs() }, null).use { v9 ->
             v9.execSQL(
                 "CREATE TABLE IF NOT EXISTS `card_cache` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `oracleText` TEXT NOT NULL, " +
@@ -61,34 +61,44 @@ class LayersMigrationTest {
                     "FOREIGN KEY(`listId`) REFERENCES `custom_list`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )"
             )
             v9.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_custom_list_entry_listId_oracleId` ON `custom_list_entry` (`listId`, `oracleId`)")
-            v9.execSQL("INSERT INTO quick_reference (id, title, documentId, position, presetKey) VALUES (1, 'Layers', 'cr', 0, 'layers')")
-            items.forEachIndexed { i, (section, note) ->
+            references.entries.forEachIndexed { r, (key, items) ->
+                val refId = r + 1
                 v9.execSQL(
-                    "INSERT INTO quick_reference_item (referenceId, sectionId, position, note) VALUES (1, ?, ?, ?)",
-                    arrayOf<Any?>(section, i, note),
+                    "INSERT INTO quick_reference (id, title, documentId, position, presetKey) VALUES (?, ?, 'cr', ?, ?)",
+                    arrayOf<Any>(refId, key, r, key),
                 )
+                items.forEachIndexed { i, (section, note) ->
+                    v9.execSQL(
+                        "INSERT INTO quick_reference_item (referenceId, sectionId, position, note) VALUES (?, ?, ?, ?)",
+                        arrayOf<Any?>(refId, section, i, note),
+                    )
+                }
             }
             v9.version = 9
         }
     }
 
-    private suspend fun layersItems(): List<Pair<String, String?>> {
+    /** Preset key to its rules (section id to note), after opening runs + validates the migration. */
+    private suspend fun references(): Map<String, List<Pair<String, String?>>> {
         val dao = open().quickReferenceDao()
-        val layers = dao.observeAll().first().first { it.presetKey == "layers" }    // opening runs + validates the migration
-        return dao.items(layers.id).map { it.sectionId to it.note }
+        return dao.observeAll().first().associate { ref -> ref.presetKey!! to dao.items(ref.id).map { it.sectionId to it.note } }
     }
 
-    @Test fun asInstalled_gains613_2_keepingNotes() = runBlocking {
-        writeV9(listOf("cr/613.1" to null, "cr/613.4" to "Check dependency"))
-        assertEquals(
-            listOf("cr/613.1" to null, "cr/613.2" to null, "cr/613.4" to "Check dependency"),
-            layersItems(),
+    @Test fun asInstalled_getTheV10Rules_keepingNotes() = runBlocking {
+        // A note on a rule that moves (613.4 goes from position 1 to 3).
+        val note = { section: String -> if (section == "cr/613.4") "Check dependency" else null }
+        writeV9(AppDatabase.PRESETS_V9.mapValues { (_, sections) -> sections.map { it to note(it) } })
+        val expected = AppDatabase.PRESETS_V10.mapValues { (_, sections) -> sections.map { it to note(it) } }
+        assertEquals(expected, references())
+    }
+
+    @Test fun changedByTheJudge_staysAsItWas() = runBlocking {
+        val mine = mapOf(
+            "layers" to listOf("cr/613.4" to null, "cr/613.1" to "Mine"),                  // reordered
+            "cast" to listOf("cr/601.2" to null, "cr/602.2" to null),                       // a rule added
+            "copiable" to listOf("cr/707.2" to null, "cr/707.9" to null),                   // a rule removed
         )
-    }
-
-    @Test fun rearranged_staysAsTheJudgeLeftIt() = runBlocking {
-        val mine = listOf("cr/613.4" to null, "cr/613.1" to "Mine", "cr/613.7" to null)
         writeV9(mine)
-        assertEquals(mine, layersItems())
+        assertEquals(mine, references())
     }
 }

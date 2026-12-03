@@ -90,27 +90,52 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** The built-in references' rules as v9 installed them, and as v10 has them (MIGRATION_9_10). */
+        internal val PRESETS_V9 = mapOf(
+            "layers" to listOf("cr/613.1", "cr/613.4"),
+            "cast" to listOf("cr/601.2"),
+            "copiable" to listOf("cr/707.2", "cr/707.3", "cr/707.9"),
+        )
+        internal val PRESETS_V10 = mapOf(
+            "layers" to listOf("cr/613.1", "cr/613.2", "cr/613.3", "cr/613.4", "cr/613.6", "cr/613.7", "cr/613.8"),
+            "cast" to listOf("cr/601.2", "cr/601.3", "cr/601.6"),
+            "copiable" to listOf("cr/707.2", "cr/707.3", "cr/707.5", "cr/707.6", "cr/707.8", "cr/707.9", "cr/708.10"),
+        )
+
         /**
-         * v10: the built-in Layers reference gains 613.2 (layer 1's sublayers: copiable values and
-         * face-down status), between 613.1 and 613.4. Only where Layers still holds exactly the
-         * rules it was installed with: a reference the judge rearranged is theirs and stays as is.
-         * Notes are kept. No schema change.
+         * v10: the built-in references cover their whole procedure (QuickReferencePresets). A
+         * reference that still holds exactly the rules it was installed with gets the new list,
+         * keeping its notes; one the judge changed is theirs and stays as is. No schema change.
+         * Both lists are written out ([PRESETS_V9], [PRESETS_V10]), so a later change to the presets
+         * can't alter this step.
          */
         val MIGRATION_9_10 = object : Migration(9, 10) {
             override fun migrate(db: SupportSQLiteDatabase) {
-                val layers = db.query("SELECT id FROM quick_reference WHERE presetKey = 'layers'").use { c ->
-                    buildList { while (c.moveToNext()) add(c.getLong(0)) }
-                }
-                for (id in layers) {
-                    val sections = db.query(
-                        "SELECT sectionId FROM quick_reference_item WHERE referenceId = ? ORDER BY position", arrayOf(id),
-                    ).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
-                    if (sections != listOf("cr/613.1", "cr/613.4")) continue
-                    db.execSQL("UPDATE quick_reference_item SET position = 2 WHERE referenceId = ? AND sectionId = 'cr/613.4'", arrayOf(id))
-                    db.execSQL(
-                        "INSERT INTO quick_reference_item (referenceId, sectionId, position, note) VALUES (?, 'cr/613.2', 1, NULL)",
-                        arrayOf(id),
-                    )
+                for ((key, before) in PRESETS_V9) {
+                    val after = PRESETS_V10.getValue(key)
+                    val ids = db.query("SELECT id FROM quick_reference WHERE presetKey = ?", arrayOf(key)).use { c ->
+                        buildList { while (c.moveToNext()) add(c.getLong(0)) }
+                    }
+                    for (id in ids) {
+                        val sections = db.query(
+                            "SELECT sectionId FROM quick_reference_item WHERE referenceId = ? ORDER BY position", arrayOf(id),
+                        ).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
+                        if (sections != before) continue
+                        // The new lists only add rules: existing rows move (keeping their notes), new ones are inserted.
+                        after.forEachIndexed { position, section ->
+                            if (section in before) {
+                                db.execSQL(
+                                    "UPDATE quick_reference_item SET position = ? WHERE referenceId = ? AND sectionId = ?",
+                                    arrayOf<Any>(position, id, section),
+                                )
+                            } else {
+                                db.execSQL(
+                                    "INSERT INTO quick_reference_item (referenceId, sectionId, position, note) VALUES (?, ?, ?, NULL)",
+                                    arrayOf<Any>(id, section, position),
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }

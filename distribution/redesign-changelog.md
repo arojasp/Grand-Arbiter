@@ -238,3 +238,9 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Draft setup card: New tag and Set up | The one-time card about the timer running in the background has a «New» tag. Its button, «Set up», opens Settings › Draft timer › Alerts and notifications, where notifications and battery use can both be set; the text mentions both. It no longer shows when both are already set. Asked for by Alejandro after trying the update on his phone. |
 | Draft timer alert rows at large text sizes | In Settings > Draft timer > Alerts and notifications, the Notifications and Battery rows kept their button or value on the right at every text size; with very large text («Turn on», «Optimized») they squeezed the description into a narrow column and split words in two. Now the button or value moves below the text when it would take more than a third of the row. Normal text sizes look the same. |
 | Draft timer notification on the lock screen | The running draft's notification now shows on the lock screen too, with the step and the countdown. Before, Android treated it as a silent notification, and those are hidden on the lock screen unless the user turns them on. It still makes no sound or vibration of its own: the alerts at 0:00 are the timer's. On Android 15 and earlier it also sits above the silent notifications, expanded, with its button in view. |
+
+### Judge feedback: layer 1 in Layers (branch `feature/layers-613-2`)
+
+| Commit | English |
+|---|---|
+| Layers quick reference shows layer 1's sublayers | The built-in Layers quick reference now includes CR 613.2, layer 1's sublayers: copiable values (1a) and face-down status (1b), between the list of layers (613.1) and layer 7's sublayers (613.4). Existing installs get it too, unless the judge has rearranged that reference; notes are kept. Requested by Jason Dwyer, who noted most layer graphics leave face-down status out. |

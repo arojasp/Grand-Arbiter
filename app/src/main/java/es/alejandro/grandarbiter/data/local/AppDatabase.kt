@@ -27,7 +27,7 @@ import es.alejandro.grandarbiter.data.quickrefs.QuickReferencePresets
         CustomListEntity::class,
         CustomListEntryEntity::class,
     ],
-    version = 9,
+    version = 10,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -87,6 +87,31 @@ abstract class AppDatabase : RoomDatabase() {
                 db.execSQL(
                     "CREATE UNIQUE INDEX IF NOT EXISTS `index_custom_list_entry_listId_oracleId` ON `custom_list_entry` (`listId`, `oracleId`)"
                 )
+            }
+        }
+
+        /**
+         * v10: the built-in Layers reference gains 613.2 (layer 1's sublayers: copiable values and
+         * face-down status), between 613.1 and 613.4. Only where Layers still holds exactly the
+         * rules it was installed with: a reference the judge rearranged is theirs and stays as is.
+         * Notes are kept. No schema change.
+         */
+        val MIGRATION_9_10 = object : Migration(9, 10) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                val layers = db.query("SELECT id FROM quick_reference WHERE presetKey = 'layers'").use { c ->
+                    buildList { while (c.moveToNext()) add(c.getLong(0)) }
+                }
+                for (id in layers) {
+                    val sections = db.query(
+                        "SELECT sectionId FROM quick_reference_item WHERE referenceId = ? ORDER BY position", arrayOf(id),
+                    ).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
+                    if (sections != listOf("cr/613.1", "cr/613.4")) continue
+                    db.execSQL("UPDATE quick_reference_item SET position = 2 WHERE referenceId = ? AND sectionId = 'cr/613.4'", arrayOf(id))
+                    db.execSQL(
+                        "INSERT INTO quick_reference_item (referenceId, sectionId, position, note) VALUES (?, 'cr/613.2', 1, NULL)",
+                        arrayOf(id),
+                    )
+                }
             }
         }
 

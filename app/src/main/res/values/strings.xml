@@ -206,7 +206,7 @@
     <string name="settings_open_pdf">Open the official PDF</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_credits">Credits</string>
-    <string name="settings_credits_text">Developed for the judge community.</string>
+    <string name="settings_credits_text">Developed for the judge community. Thanks to every judge who shared ideas and feedback.</string>
     <string name="settings_fan_content">Grand Arbiter is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</string>
     <string name="settings_scryfall_credit">Card data, rulings, mana symbols and card art come from Scryfall (scryfall.com). Grand Arbiter is not produced by or endorsed by Scryfall.</string>
 

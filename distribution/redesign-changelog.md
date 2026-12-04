@@ -250,3 +250,9 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Commit | English |
 |---|---|
 | Quick references list shows every rule | Each reference in the Quick references list now says which rules it holds, not just the first one: in rule order, with three or more consecutive rules as a range ("CR · 613.1–613.4, 613.6–613.8"). The order the judge gave the rules inside the reference doesn't change. JAR references, whose sections have names instead of numbers, say how many sections they hold ("JAR · 2 sections"); before, they showed an internal identifier. |
+
+### Settings: thanks to the judges (branch `chore/credits-text`)
+
+| Commit | English |
+|---|---|
+| Credits: thank the judges who sent feedback | Settings › About › Credits now thanks every judge who shared ideas and feedback, after "Developed for the judge community." No names: they would need each person's permission. |

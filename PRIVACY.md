@@ -1,6 +1,6 @@
 # Grand Arbiter — Privacy Policy
 
-Last updated: November 26, 2026
+Last updated: December 7, 2026
 
 Grand Arbiter is a free app for Magic: The Gathering judges. It has no accounts, no ads, no analytics and no tracking. The developer runs no server and receives no data from the app.
 
@@ -43,6 +43,10 @@ Like any internet request, these services receive your device's IP address and h
 
 When you share a custom list, the app hands its text to Android's share menu and you choose where it goes. The app sends nothing by itself.
 
+## Feedback
+
+Settings > About > Send feedback opens a draft email in your email app, addressed to the developer, with the app version, the Android version and the device model already written in it. You see and can change all of it before sending, and nothing is sent unless you send it. The developer uses what you send only to read and answer it.
+
 ## Children
 
 The app is not directed at children.
@@ -53,4 +57,4 @@ Changes to this policy are published at this address, with a new date at the top
 
 ## Contact
 
-Questions or requests: https://github.com/arojasp/Grand-Arbiter/issues
+Questions or requests: al.rojas.perez@gmail.com or https://github.com/arojasp/Grand-Arbiter/issues

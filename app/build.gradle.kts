@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.aboutlibraries.android)
 }
 
 android {
@@ -136,6 +137,7 @@ dependencies {
     // Google Play In-App Updates (only works for installs from Play)
     implementation(libs.play.app.update.ktx)
     implementation(libs.play.review.ktx)
+    implementation(libs.aboutlibraries.core)
 
 
     testImplementation(libs.junit)

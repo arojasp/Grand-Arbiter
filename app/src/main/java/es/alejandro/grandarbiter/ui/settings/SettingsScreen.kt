@@ -106,6 +106,7 @@ import org.koin.androidx.compose.koinViewModel
 fun SettingsScreen(
     onBack: () -> Unit,
     onOpenDraftTimer: () -> Unit,
+    onOpenLicenses: () -> Unit,
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val display by viewModel.display.collectAsState()
@@ -161,7 +162,7 @@ fun SettingsScreen(
             item { DocumentsSection(documents) }
             // After Documents: its "Check for updates" checks documents and cards, and shows both results.
             item { CardDatabaseSection(cardData, updateState, rulesUpdateState, viewModel::checkForUpdates) }
-            item { AboutSection() }
+            item { AboutSection(onOpenLicenses) }
         }
     }
 }
@@ -587,7 +588,7 @@ private fun InfoRow(label: String, value: String) {
 // ---------------------------------------------------------------- about
 
 @Composable
-private fun AboutSection() {
+private fun AboutSection(onOpenLicenses: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val context = LocalContext.current
     val version = remember {
@@ -617,6 +618,14 @@ private fun AboutSection() {
                     Text(stringResource(R.string.settings_credits_text), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                     Text(stringResource(R.string.settings_scryfall_credit), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                 }
+            }
+            PanelDivider()
+            Row(
+                Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpenLicenses).padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.settings_licenses), style = MaterialTheme.typography.titleMedium, color = colors.onSurface, modifier = Modifier.weight(1f))
+                Icon(painterResource(R.drawable.ic_chevron_right), null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
             }
             PanelDivider()
             OpensElsewhereRow(stringResource(R.string.settings_feedback)) {
@@ -689,7 +698,7 @@ private fun mb(bytes: Long): String = String.format(Locale.getDefault(), "%.1f",
 /** The app's page in the Play Store app, or on the web if there's no Play Store. */
 /** A row that leaves the app: its title and the ↗ sign, which already says where the tap goes. */
 @Composable
-private fun OpensElsewhereRow(title: String, onClick: () -> Unit) {
+internal fun OpensElsewhereRow(title: String, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,

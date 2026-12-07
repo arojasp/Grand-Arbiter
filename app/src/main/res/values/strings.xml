@@ -200,6 +200,15 @@
     <string name="settings_level_medium">Medium</string>
     <string name="settings_level_strong">Strong</string>
     <string name="settings_level_high">High</string>
+    <string name="settings_licenses">Open source licenses</string>
+    <string name="licenses_app_text">Free software under the GNU General Public License, version 3 or later, with no warranty. The name and icon are not licensed for modified versions.</string>
+    <string name="licenses_source_code">Source code</string>
+    <string name="licenses_libraries">Libraries</string>
+    <plurals name="licenses_count">
+        <item quantity="one">%1$d library</item>
+        <item quantity="other">%1$d libraries</item>
+    </plurals>
+    <string name="licenses_read_terms">Read the terms</string>
     <string name="settings_feedback">Send feedback</string>
     <string name="settings_feedback_no_app">No email app</string>
     <string name="settings_feedback_no_app_text">Write to %1$s from any email app or webmail.</string>

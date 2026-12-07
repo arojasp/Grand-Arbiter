@@ -281,3 +281,9 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Commit | English |
 |---|---|
 | Paste list: say the other cards were added | When some lines of a pasted list aren't found, the message under the field now says "1 line not found. The other 2 cards were added." Before it said they were "already in the list", which read as if they had been there before. The snackbar that also said "2 cards added" at the same moment is gone. |
+
+### Draft timer: the "Draft in progress" dialog counts down (branch `fix/draft-active-dialog`)
+
+| Commit | English |
+|---|---|
+| Draft timer: "Draft in progress" shows the time as it runs | Opening the Draft timer with a draft in progress asks whether to resume or discard it, and says where the draft is ("Pack 1 · Pick 5 · 0:12 left"). That line was a snapshot from the moment the dialog opened: it kept saying "Review after pack 1 · 0:29 left" after the review had ended. It now follows the draft second by second, like the draft screen, and moves on to the next step when one ends. Resuming was always at the right time; only the text was stale. |

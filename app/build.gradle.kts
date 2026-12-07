@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.aboutlibraries.android)
 }
 
 android {
@@ -18,11 +19,12 @@ android {
         applicationId = "es.alejandro.grandarbiter"
         minSdk = 26
         targetSdk = 37
-        // versionName = A.B.C; every release bumps one (new features: B; fixes or documents only: C).
+        // versionName = A.B.C; every release bumps one: B when a change alters how the app is used;
+        // C for fixes, documents and minor additions (1.10.2 added two small rows in About).
         // The changelog and the Play text say what changed. Until 1.7.0 a 3-digit document counter
         // was appended (1.5.0001): dropped, it never went past 1. versionCode always +1.
-        versionCode = 20
-        versionName = "1.10.1"
+        versionCode = 21
+        versionName = "1.10.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -136,6 +138,7 @@ dependencies {
     // Google Play In-App Updates (only works for installs from Play)
     implementation(libs.play.app.update.ktx)
     implementation(libs.play.review.ktx)
+    implementation(libs.aboutlibraries.core)
 
 
     testImplementation(libs.junit)

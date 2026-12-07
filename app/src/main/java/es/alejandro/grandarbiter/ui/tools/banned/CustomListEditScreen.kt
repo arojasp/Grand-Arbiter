@@ -370,8 +370,6 @@ private fun PasteContent(
     onAllAdded: (Int) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val scope = rememberCoroutineScope()
-    val resources = LocalResources.current
     var text by rememberSaveable { mutableStateOf("") }
     /** After an Add with lines left: how many cards that Add put in the list (null = no Add yet). */
     var addedBefore by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -405,12 +403,10 @@ private fun PasteContent(
                             if (notFound.isEmpty()) {
                                 onAllAdded(added)
                             } else {
+                                // The text under the field says how many were added: no snackbar on top.
                                 text = notFound.joinToString("\n")
                                 addedBefore = added
                                 notFoundCount = notFound.size
-                                if (added > 0) scope.launch {
-                                    snackbar.showSnackbar(resources.getQuantityString(R.plurals.custom_added, added, added))
-                                }
                             }
                         }
                     },

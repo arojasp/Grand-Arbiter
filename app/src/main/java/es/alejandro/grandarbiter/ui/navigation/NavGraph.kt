@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import org.koin.compose.koinInject
 import es.alejandro.grandarbiter.ui.settings.DraftTimerSettingsScreen
+import es.alejandro.grandarbiter.ui.settings.OpenSourceLicensesScreen
 import es.alejandro.grandarbiter.ui.tools.drafttimer.DraftTimerNews
 import es.alejandro.grandarbiter.ui.cardsearch.AdvancedSearchScreen
 import es.alejandro.grandarbiter.ui.cardsearch.AdvancedSearchViewModel
@@ -84,6 +85,7 @@ sealed class Screen(val route: String) {
     }
     object DraftRun : Screen("draft_timer/run")
     object DraftTimerSettings : Screen("settings/draft_timer")
+    object Licenses : Screen("settings/licenses")
     object HeadJudgeAnnouncement : Screen("head_judge_announcement")
     object BannedLists : Screen("banned_lists")
     object ReleaseNotes : Screen("release_notes")
@@ -321,7 +323,11 @@ fun AppNavGraph(
             SettingsScreen(
                 onBack = { navController.popBackStack() },
                 onOpenDraftTimer = { navController.navigate(Screen.DraftTimerSettings.route) },
+                onOpenLicenses = { navController.navigate(Screen.Licenses.route) },
             )
+        }
+        composable(Screen.Licenses.route) {
+            OpenSourceLicensesScreen(onBack = { navController.popBackStack() })
         }
         composable(Screen.DraftTimerSettings.route) {
             DraftTimerSettingsScreen(onBack = { navController.popBackStack() })

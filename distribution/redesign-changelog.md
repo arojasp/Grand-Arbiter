@@ -250,3 +250,40 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Commit | English |
 |---|---|
 | Quick references list shows every rule | Each reference in the Quick references list now says which rules it holds, not just the first one: in rule order, with three or more consecutive rules as a range ("CR · 613.1–613.4, 613.6–613.8"). The order the judge gave the rules inside the reference doesn't change. JAR references, whose sections have names instead of numbers, say how many sections they hold ("JAR · 2 sections"); before, they showed an internal identifier. |
+
+### Settings: thanks to the judges (branch `chore/credits-text`)
+
+| Commit | English |
+|---|---|
+| Credits: thank the judges who sent feedback | Settings › About › Credits now thanks every judge who shared ideas and feedback, after "Developed for the judge community." No names: they would need each person's permission. |
+
+### Draft timer: alerts that come late still play (branch `fix/draft-alert-window`)
+
+| Commit | English |
+|---|---|
+| Draft timer: alert when the clock tick comes a few seconds late | The alert at the end of a pick, review or deck construction now plays even if the app's clock tick comes up to 10 seconds late, as it can when the phone is busy or freezes the app for a moment. Before, a tick more than 2 seconds late skipped that alert without a sound; in testing, 1 alert in 42 was lost that way. Coming back to the app after minutes away still gives no burst of alerts. |
+
+### Settings: send feedback (branch `feature/send-feedback`)
+
+| Commit | English |
+|---|---|
+| Settings: Send feedback | Settings › About has a new "Send feedback" row. It opens a draft email to the developer in the judge's email app, with the subject and the app version, Android version and device model already written below the space to write; the judge sees and can change all of it before sending. With no email app, a dialog shows the address with a button to copy it. The privacy policy says what the email holds and adds the address as a contact. |
+| Settings: no subtitles on the About rows that open another app | "Send feedback" and "Rate Grand Arbiter" lose the line under their title ("Opens the app's page on Google Play"): the title says what the row does and the ↗ sign says it leaves the app. |
+
+### Settings: open source licenses (branch `feature/licenses`)
+
+| Commit | English |
+|---|---|
+| Settings: Open source licenses | Settings › About has a new "Open source licenses" row that opens its own screen. First, Grand Arbiter's own license (GNU GPL 3.0 or later, no warranty; the name and icon are not licensed for modified versions) and a link to the source code. Then every library the app ships, grouped by license, with how many use it: tapping a license lists its libraries and shows its full text, or a link to the terms when only a link exists (Google's Play and SDK terms). The list is written at build time by the AboutLibraries Gradle plugin, so it follows the dependencies without being kept by hand. |
+
+### Custom lists: paste list message (branch `fix/paste-list-message`)
+
+| Commit | English |
+|---|---|
+| Paste list: say the other cards were added | When some lines of a pasted list aren't found, the message under the field now says "1 line not found. The other 2 cards were added." Before it said they were "already in the list", which read as if they had been there before. The snackbar that also said "2 cards added" at the same moment is gone. |
+
+### Draft timer: the "Draft in progress" dialog counts down (branch `fix/draft-active-dialog`)
+
+| Commit | English |
+|---|---|
+| Draft timer: "Draft in progress" shows the time as it runs | Opening the Draft timer with a draft in progress asks whether to resume or discard it, and says where the draft is ("Pack 1 · Pick 5 · 0:12 left"). That line was a snapshot from the moment the dialog opened: it kept saying "Review after pack 1 · 0:29 left" after the review had ended. It now follows the draft second by second, like the draft screen, and moves on to the next step when one ends. Resuming was always at the right time; only the text was stale. |

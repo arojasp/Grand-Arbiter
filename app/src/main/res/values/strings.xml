@@ -200,13 +200,27 @@
     <string name="settings_level_medium">Medium</string>
     <string name="settings_level_strong">Strong</string>
     <string name="settings_level_high">High</string>
+    <string name="settings_licenses">Open source licenses</string>
+    <string name="licenses_app_text">Free software under the GNU General Public License, version 3 or later, with no warranty. The name and icon are not licensed for modified versions.</string>
+    <string name="licenses_source_code">Source code</string>
+    <string name="licenses_libraries">Libraries</string>
+    <plurals name="licenses_count">
+        <item quantity="one">%1$d library</item>
+        <item quantity="other">%1$d libraries</item>
+    </plurals>
+    <string name="licenses_read_terms">Read the terms</string>
+    <string name="settings_feedback">Send feedback</string>
+    <string name="settings_feedback_no_app">No email app</string>
+    <string name="settings_feedback_no_app_text">Write to %1$s from any email app or webmail.</string>
+    <string name="settings_feedback_address">Email address</string>
+    <string name="settings_feedback_copy">Copy address</string>
+    <string name="settings_feedback_close">Close</string>
     <string name="settings_rate">Rate Grand Arbiter</string>
-    <string name="settings_rate_hint">Opens the app\'s page on Google Play</string>
     <string name="settings_documents">Documents</string>
     <string name="settings_open_pdf">Open the official PDF</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_credits">Credits</string>
-    <string name="settings_credits_text">Developed for the judge community.</string>
+    <string name="settings_credits_text">Developed for the judge community. Thanks to every judge who shared ideas and feedback.</string>
     <string name="settings_fan_content">Grand Arbiter is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</string>
     <string name="settings_scryfall_credit">Card data, rulings, mana symbols and card art come from Scryfall (scryfall.com). Grand Arbiter is not produced by or endorsed by Scryfall.</string>
 
@@ -281,8 +295,8 @@
         <item quantity="other">%d lines not found.</item>
     </plurals>
     <plurals name="custom_rest_added">
-        <item quantity="one">The other card is already in the list.</item>
-        <item quantity="other">The other %d cards are already in the list.</item>
+        <item quantity="one">The other card was added.</item>
+        <item quantity="other">The other %d cards were added.</item>
     </plurals>
     <string name="tools_quick_references_desc">Rules you keep at hand, with notes</string>
 

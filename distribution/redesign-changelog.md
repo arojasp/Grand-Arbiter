@@ -269,3 +269,9 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 |---|---|
 | Settings: Send feedback | Settings › About has a new "Send feedback" row. It opens a draft email to the developer in the judge's email app, with the subject and the app version, Android version and device model already written below the space to write; the judge sees and can change all of it before sending. With no email app, a dialog shows the address with a button to copy it. The privacy policy says what the email holds and adds the address as a contact. |
 | Settings: no subtitles on the About rows that open another app | "Send feedback" and "Rate Grand Arbiter" lose the line under their title ("Opens the app's page on Google Play"): the title says what the row does and the ↗ sign says it leaves the app. |
+
+### Settings: open source licenses (branch `feature/licenses`)
+
+| Commit | English |
+|---|---|
+| Settings: Open source licenses | Settings › About has a new "Open source licenses" row that opens its own screen. First, Grand Arbiter's own license (GNU GPL 3.0 or later, no warranty; the name and icon are not licensed for modified versions) and a link to the source code. Then every library the app ships, grouped by license, with how many use it: tapping a license lists its libraries and shows its full text, or a link to the terms when only a link exists (Google's Play and SDK terms). The list is written at build time by the AboutLibraries Gradle plugin, so it follows the dependencies without being kept by hand. |

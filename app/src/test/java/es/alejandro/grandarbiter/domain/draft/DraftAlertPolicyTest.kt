@@ -41,10 +41,16 @@ class DraftAlertPolicyTest {
         assertFalse(alert(10_100, 9_000))
     }
 
-    @Test fun windowEdge() {
-        assertTrue(alert(9_000, 10_000 + DraftAlertPolicy.WINDOW_MS))
-        assertFalse(alert(9_000, 10_000 + DraftAlertPolicy.WINDOW_MS + 1))
+    @Test fun tickAFewSecondsLate_stillAlerts() = assertTrue(alert(9_000, 12_070))   // 2.07 s late: was lost with a 2 s window
+
+    @Test fun appFrozenForSeconds_alertsOnce() = assertTrue(alert(9_000, 18_000))
+
+    @Test fun windowEdge() {   // at the end of construction: no other step end within the window
+        assertTrue(alert(74_000, 75_000 + DraftAlertPolicy.WINDOW_MS))
+        assertFalse(alert(74_000, 75_000 + DraftAlertPolicy.WINDOW_MS + 1))
     }
+
+    @Test fun lateTickAcrossTwoEnds_alertsOnce() = assertTrue(alert(9_000, 20_001))   // 10 s end too old, 15 s end within the window
 
     // ---- The session's time counts from the start of its step.
 

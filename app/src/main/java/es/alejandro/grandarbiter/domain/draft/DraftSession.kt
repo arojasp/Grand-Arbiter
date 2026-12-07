@@ -85,13 +85,16 @@ data class DraftSession(
 
 /**
  * When to vibrate (and beep): once each time a step runs out. Only for a step end crossed in the
- * last [WINDOW_MS]: coming back to the app after minutes away gives no burst of alerts.
+ * last [WINDOW_MS]: coming back to the app after minutes away gives no burst of alerts, while a
+ * tick that comes a few seconds late (a long garbage collection, a phone that froze the app for a
+ * moment) still alerts. The window matches how long the draft service keeps the phone awake after
+ * a step ends.
  * The caller passes [previousElapsedMs] = null after a manual jump (next/previous/start), so a
  * jump never alerts. Elapsed times are the session's ([DraftSession.elapsedAt]): counted from the
  * start of step [fromStep] (the session's [DraftSession.step]).
  */
 object DraftAlertPolicy {
-    const val WINDOW_MS = 2_000L
+    const val WINDOW_MS = 10_000L
 
     fun shouldAlert(plan: DraftPlan, previousElapsedMs: Long?, elapsedMs: Long, fromStep: Int = 0): Boolean {
         if (previousElapsedMs == null || elapsedMs <= previousElapsedMs) return false

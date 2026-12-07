@@ -256,3 +256,9 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Commit | English |
 |---|---|
 | Credits: thank the judges who sent feedback | Settings › About › Credits now thanks every judge who shared ideas and feedback, after "Developed for the judge community." No names: they would need each person's permission. |
+
+### Draft timer: alerts that come late still play (branch `fix/draft-alert-window`)
+
+| Commit | English |
+|---|---|
+| Draft timer: alert when the clock tick comes a few seconds late | The alert at the end of a pick, review or deck construction now plays even if the app's clock tick comes up to 10 seconds late, as it can when the phone is busy or freezes the app for a moment. Before, a tick more than 2 seconds late skipped that alert without a sound; in testing, 1 alert in 42 was lost that way. Coming back to the app after minutes away still gives no burst of alerts. |

@@ -295,8 +295,8 @@
         <item quantity="other">%d lines not found.</item>
     </plurals>
     <plurals name="custom_rest_added">
-        <item quantity="one">The other card is already in the list.</item>
-        <item quantity="other">The other %d cards are already in the list.</item>
+        <item quantity="one">The other card was added.</item>
+        <item quantity="other">The other %d cards were added.</item>
     </plurals>
     <string name="tools_quick_references_desc">Rules you keep at hand, with notes</string>
 

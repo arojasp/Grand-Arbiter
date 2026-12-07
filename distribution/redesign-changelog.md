@@ -275,3 +275,9 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Commit | English |
 |---|---|
 | Settings: Open source licenses | Settings › About has a new "Open source licenses" row that opens its own screen. First, Grand Arbiter's own license (GNU GPL 3.0 or later, no warranty; the name and icon are not licensed for modified versions) and a link to the source code. Then every library the app ships, grouped by license, with how many use it: tapping a license lists its libraries and shows its full text, or a link to the terms when only a link exists (Google's Play and SDK terms). The list is written at build time by the AboutLibraries Gradle plugin, so it follows the dependencies without being kept by hand. |
+
+### Custom lists: paste list message (branch `fix/paste-list-message`)
+
+| Commit | English |
+|---|---|
+| Paste list: say the other cards were added | When some lines of a pasted list aren't found, the message under the field now says "1 line not found. The other 2 cards were added." Before it said they were "already in the list", which read as if they had been there before. The snackbar that also said "2 cards added" at the same moment is gone. |

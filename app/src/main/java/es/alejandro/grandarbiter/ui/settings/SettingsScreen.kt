@@ -619,13 +619,13 @@ private fun AboutSection() {
                 }
             }
             PanelDivider()
-            OpensElsewhereRow(stringResource(R.string.settings_feedback), stringResource(R.string.settings_feedback_hint)) {
+            OpensElsewhereRow(stringResource(R.string.settings_feedback)) {
                 if (!sendFeedback(context)) noEmailApp = true
             }
             PanelDivider()
             // Always the Play page: the in-app review card can't sit behind a button (Play may
             // not show it, and the button would look broken).
-            OpensElsewhereRow(stringResource(R.string.settings_rate), stringResource(R.string.settings_rate_hint)) {
+            OpensElsewhereRow(stringResource(R.string.settings_rate)) {
                 openPlayListing(context)
             }
         }
@@ -687,14 +687,14 @@ private fun formatInstant(millis: Long): String =
 private fun mb(bytes: Long): String = String.format(Locale.getDefault(), "%.1f", bytes / 1_000_000.0)
 
 /** The app's page in the Play Store app, or on the web if there's no Play Store. */
-/** A row that leaves the app: title, what it opens, and the ↗ sign. */
+/** A row that leaves the app: its title and the ↗ sign, which already says where the tap goes. */
 @Composable
-private fun OpensElsewhereRow(title: String, subtitle: String, onClick: () -> Unit) {
+private fun OpensElsewhereRow(title: String, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TitleAndSubtitle(title, subtitle, Modifier.weight(1f))
+        Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
         Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
     }
 }

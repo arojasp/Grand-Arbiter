@@ -201,14 +201,12 @@
     <string name="settings_level_strong">Strong</string>
     <string name="settings_level_high">High</string>
     <string name="settings_feedback">Send feedback</string>
-    <string name="settings_feedback_hint">Opens an email with the app version</string>
     <string name="settings_feedback_no_app">No email app</string>
     <string name="settings_feedback_no_app_text">Write to %1$s from any email app or webmail.</string>
     <string name="settings_feedback_address">Email address</string>
     <string name="settings_feedback_copy">Copy address</string>
     <string name="settings_feedback_close">Close</string>
     <string name="settings_rate">Rate Grand Arbiter</string>
-    <string name="settings_rate_hint">Opens the app\'s page on Google Play</string>
     <string name="settings_documents">Documents</string>
     <string name="settings_open_pdf">Open the official PDF</string>
     <string name="settings_version">Version %1$s</string>

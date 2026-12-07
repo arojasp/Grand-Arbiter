@@ -262,3 +262,10 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Commit | English |
 |---|---|
 | Draft timer: alert when the clock tick comes a few seconds late | The alert at the end of a pick, review or deck construction now plays even if the app's clock tick comes up to 10 seconds late, as it can when the phone is busy or freezes the app for a moment. Before, a tick more than 2 seconds late skipped that alert without a sound; in testing, 1 alert in 42 was lost that way. Coming back to the app after minutes away still gives no burst of alerts. |
+
+### Settings: send feedback (branch `feature/send-feedback`)
+
+| Commit | English |
+|---|---|
+| Settings: Send feedback | Settings › About has a new "Send feedback" row. It opens a draft email to the developer in the judge's email app, with the subject and the app version, Android version and device model already written below the space to write; the judge sees and can change all of it before sending. With no email app, a dialog shows the address with a button to copy it. The privacy policy says what the email holds and adds the address as a contact. |
+| Settings: no subtitles on the About rows that open another app | "Send feedback" and "Rate Grand Arbiter" lose the line under their title ("Opens the app's page on Google Play"): the title says what the row does and the ↗ sign says it leaves the app. |

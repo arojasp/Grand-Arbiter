@@ -31,7 +31,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -79,6 +81,7 @@ import es.alejandro.grandarbiter.domain.draft.BeepVolume
 import es.alejandro.grandarbiter.domain.draft.VibrationStrength
 import es.alejandro.grandarbiter.ui.components.StepSlider
 import es.alejandro.grandarbiter.ui.components.Label
+import es.alejandro.grandarbiter.ui.reader.rememberCopyText
 import es.alejandro.grandarbiter.ui.components.ListDivider
 import es.alejandro.grandarbiter.ui.components.Panel
 import es.alejandro.grandarbiter.ui.theme.softened
@@ -590,6 +593,7 @@ private fun AboutSection() {
     val version = remember {
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
     }
+    var noEmailApp by rememberSaveable { mutableStateOf(false) }
     SettingsSection(stringResource(R.string.settings_about)) {
         SettingsPanel {
             Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -615,16 +619,17 @@ private fun AboutSection() {
                 }
             }
             PanelDivider()
+            OpensElsewhereRow(stringResource(R.string.settings_feedback)) {
+                if (!sendFeedback(context)) noEmailApp = true
+            }
+            PanelDivider()
             // Always the Play page: the in-app review card can't sit behind a button (Play may
             // not show it, and the button would look broken).
-            Row(
-                Modifier.fillMaxWidth().clickable(role = Role.Button) { openPlayListing(context) }.padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                TitleAndSubtitle(stringResource(R.string.settings_rate), stringResource(R.string.settings_rate_hint), Modifier.weight(1f))
-                Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
+            OpensElsewhereRow(stringResource(R.string.settings_rate)) {
+                openPlayListing(context)
             }
         }
+        if (noEmailApp) NoEmailAppDialog(onDismiss = { noEmailApp = false })
         // Wording required by the Wizards of the Coast Fan Content Policy. Kept legible on purpose:
         // no alpha (the Figma's #4D4637 on the old navy was ~2:1, and a 0.7 alpha undid the fix).
         Text(
@@ -682,6 +687,34 @@ private fun formatInstant(millis: Long): String =
 private fun mb(bytes: Long): String = String.format(Locale.getDefault(), "%.1f", bytes / 1_000_000.0)
 
 /** The app's page in the Play Store app, or on the web if there's no Play Store. */
+/** A row that leaves the app: its title and the ↗ sign, which already says where the tap goes. */
+@Composable
+private fun OpensElsewhereRow(title: String, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+    }
+}
+
+/** No email app on the phone: the address, to write from somewhere else. */
+@Composable
+private fun NoEmailAppDialog(onDismiss: () -> Unit) {
+    val copy = rememberCopyText()
+    val label = stringResource(R.string.settings_feedback_address)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_feedback_no_app)) },
+        text = { Text(stringResource(R.string.settings_feedback_no_app_text, FEEDBACK_EMAIL)) },
+        confirmButton = {
+            TextButton(onClick = { copy(label, FEEDBACK_EMAIL); onDismiss() }) { Text(stringResource(R.string.settings_feedback_copy)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.settings_feedback_close)) } },
+    )
+}
+
 private fun openPlayListing(context: Context) {
     val id = context.packageName
     val market = Intent(Intent.ACTION_VIEW, "market://details?id=$id".toUri())

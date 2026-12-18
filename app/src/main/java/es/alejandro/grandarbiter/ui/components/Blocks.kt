@@ -15,12 +15,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -123,6 +126,12 @@ fun ListDivider(modifier: Modifier = Modifier) {
  * One row of a grouped list inside a LazyColumn: looks like a [Panel] list (rounded outer corners,
  * 1 dp outlineVariant edge), but every row stays a lazy item. For long lists (search results);
  * short ones use a Panel. Rows after the first draw a [ListDivider] themselves.
+ *
+ * The rounded corners are clipped when drawing only, not with [clip]: a clip shape also limits
+ * where a row can be touched, and for a row whose corners differ (rounded on top only, the first
+ * row) Compose tests each touch against the shape's path, which misses touches more than about
+ * 8,192 px below the row's top. An open custom list with many cards, first in its group, lost
+ * every tap on its Edit and Share buttons (issue #76).
  */
 @Composable
 fun Modifier.groupedItem(
@@ -140,17 +149,21 @@ fun Modifier.groupedItem(
     val edge = MaterialTheme.colorScheme.outlineVariant
     return this
         .fillMaxWidth()
-        .clip(shape)
-        .background(color)
-        .drawWithContent {
-            drawContent()
+        .background(color, shape)
+        .drawWithCache {
+            val clip = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
             // The outline of a taller shape: the edges shared with the next/previous row fall outside the clip.
             val stroke = 1.dp.toPx()
             val extraTop = if (first) 0f else stroke * 2
             val extraBottom = if (last) 0f else stroke * 2
-            val outlineSize = Size(size.width - stroke, size.height - stroke + extraTop + extraBottom)
-            translate(stroke / 2, stroke / 2 - extraTop) {
-                drawOutline(shape.createOutline(outlineSize, layoutDirection, this), edge, style = Stroke(stroke))
+            val outline = shape.createOutline(
+                Size(size.width - stroke, size.height - stroke + extraTop + extraBottom), layoutDirection, this@drawWithCache,
+            )
+            onDrawWithContent {
+                clipPath(clip) {
+                    this@onDrawWithContent.drawContent()
+                    translate(stroke / 2, stroke / 2 - extraTop) { drawOutline(outline, edge, style = Stroke(stroke)) }
+                }
             }
         }
 }

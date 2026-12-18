@@ -287,3 +287,9 @@ Every animation reviewed with recordings (canvas `Animaciones_inventario`, `Anim
 | Commit | English |
 |---|---|
 | Draft timer: "Draft in progress" shows the time as it runs | Opening the Draft timer with a draft in progress asks whether to resume or discard it, and says where the draft is ("Pack 1 · Pick 5 · 0:12 left"). That line was a snapshot from the moment the dialog opened: it kept saying "Review after pack 1 · 0:29 left" after the review had ended. It now follows the draft second by second, like the draft screen, and moves on to the next step when one ends. Resuming was always at the right time; only the text was stale. |
+
+### Custom lists: Edit and Share on a long first list (branch `fix/grouped-item-touch`, issue #76)
+
+| Commit | English |
+|---|---|
+| Grouped rows: the rounded corners no longer limit where a row can be touched | Banned & Restricted > Custom lists: with a long list open as the first of the group, its Edit and Share buttons did nothing (reported on GitHub, issue #76). Taps more than about 8,192 px below the top of the first or last row of any rounded group were lost, which only a very tall row reaches: many cards, a large font or display size. The corners are now cut when drawing only, so the row looks the same and takes touches everywhere. Every grouped list in the app uses the same rows. |

@@ -23,8 +23,8 @@ android {
         // C for fixes, documents and minor additions (1.10.2 added two small rows in About).
         // The changelog and the Play text say what changed. Until 1.7.0 a 3-digit document counter
         // was appended (1.5.0001): dropped, it never went past 1. versionCode always +1.
-        versionCode = 21
-        versionName = "1.10.2"
+        versionCode = 22
+        versionName = "1.10.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
